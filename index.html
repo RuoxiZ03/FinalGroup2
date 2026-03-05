@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Online Chat</title>
+
+<style>
+
+body { 
+  font-family: Arial, sans-serif; 
+  margin: 24px;
+}
+
+/* Chat header */
+
+.chatHeader{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* Online green dot */
+
+.onlineDot{
+  width:10px;
+  height:10px;
+  background:#34C759;
+  border-radius:50%;
+  box-shadow:0 0 6px #34C759;
+}
+
+/* Header text */
+
+#meta { 
+  margin-bottom: 10px; 
+  color: #555; 
+  font-size: 0.95rem; 
+}
+
+/* Connecting animation */
+
+#connecting {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.dots::after {
+  content: "";
+  animation: dots 1.5s steps(3,end) infinite;
+}
+
+@keyframes dots {
+  0% { content: ""; }
+  33% { content: "."; }
+  66% { content: ".."; }
+  100% { content: "..."; }
+}
+
+/* Chat window */
+
+#chatBox { 
+  border: 1px solid #ccc; 
+  border-radius: 10px; 
+  padding: 12px; 
+  height: 360px; 
+  overflow-y: auto; 
+  background: #fafafa;
+}
+
+.msg { 
+  margin: 10px 0; 
+  display: flex; 
+}
+
+.bot { 
+  justify-content: flex-start; 
+}
+
+.user { 
+  justify-content: flex-end; 
+}
+
+.bubble { 
+  max-width: 75%; 
+  padding: 10px 12px; 
+  border-radius: 14px; 
+  line-height: 1.35; 
+}
+
+.bot .bubble { 
+  background: #fff; 
+  border: 1px solid #ddd; 
+}
+
+.user .bubble { 
+  background: #e8f0ff; 
+  border: 1px solid #cfe0ff; 
+}
+
+/* Options */
+
+#options { 
+  margin-top: 14px; 
+  display: grid; 
+  gap: 10px; 
+}
+
+.optBtn { 
+  padding: 10px 12px; 
+  border-radius: 10px; 
+  border: 1px solid #ccc; 
+  background: #fff; 
+  cursor: pointer; 
+  text-align: left; 
+}
+
+.optBtn:disabled { 
+  opacity: 0.6; 
+  cursor: not-allowed; 
+}
+
+/* Typing indicator */
+
+#typing { 
+  margin-top: 8px; 
+  color: #777; 
+  font-size: 0.9rem; 
+  display: none; 
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2 class="chatHeader">
+  <span class="onlineDot"></span>
+  Chat
+</h2>
+
+<div id="meta"></div>
+
+<!-- Connecting animation -->
+
+<div id="connecting">
+  Connecting you with a researcher <span class="dots"></span>
+</div>
+
+<!-- Chat area -->
+
+<div id="chatInterface" style="display:none;">
+
+  <div id="chatBox"></div>
+
+  <div id="typing">Partner is typing…</div>
+
+  <div id="options"></div>
+
+</div>
+
+<script src="group2.js"></script>
+
+<script>
+
+/* Show connecting animation first */
+
+setTimeout(() => {
+
+  document.getElementById("connecting").style.display = "none";
+
+  document.getElementById("chatInterface").style.display = "block";
+
+  renderTurn("greeting");
+
+}, 3000);
+
+</script>
+
+</body>
+</html>
